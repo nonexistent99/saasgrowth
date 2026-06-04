@@ -55,7 +55,9 @@ export function AppSidebar({
 
   const handleLogout = async () => {
     const supabase = createClient();
-    await supabase.auth.signOut();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
     router.push("/auth/login");
     router.refresh();
   };

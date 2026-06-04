@@ -22,6 +22,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       try {
         const supabase = createClient();
+        
+        // Se Supabase não está configurado, permitir acesso em modo demo
+        if (!supabase) {
+          return;
+        }
+        
         const { data: { user } } = await supabase.auth.getUser();
 
         // Redirect to login if not authenticated

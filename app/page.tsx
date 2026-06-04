@@ -61,6 +61,14 @@ export default function App() {
   useEffect(() => {
     const checkAuth = async () => {
       const supabase = createClient();
+      
+      // Se o Supabase não está configurado, mostrar o app em modo demo
+      if (!supabase) {
+        setAuthenticated(true);
+        setLoading(false);
+        return;
+      }
+      
       const {
         data: { user },
       } = await supabase.auth.getUser();

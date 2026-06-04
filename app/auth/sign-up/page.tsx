@@ -22,6 +22,13 @@ export default function SignUpPage() {
     setLoading(true);
     try {
       const supabase = createClient();
+      
+      // Se Supabase não está configurado, redirecionar para home em modo demo
+      if (!supabase) {
+        router.push("/");
+        return;
+      }
+      
       console.log("[v0] Starting sign-up with email:", email);
       
       const { error: authError, data } = await supabase.auth.signUp({

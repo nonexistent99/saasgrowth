@@ -1,8 +1,28 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse, type NextRequest } from "next/server";
 
+// Dados de demonstração quando Supabase não está configurado
+function getDemoProfile() {
+  return {
+    id: "demo-user",
+    full_name: "Usuario Demo",
+    email: "demo@exemplo.com",
+    agency_id: "demo-agency",
+    onboarding_completed: true,
+    role: "user",
+    agencies: { name: "Demo Agency", monthly_goal: 50000, avg_ticket: 2000, conversion_rate: 0.25 },
+    subscription: { plan: "free", searches_used: 3, searches_limit: 10, ai_credits_used: 5, ai_credits_limit: 20 },
+  };
+}
+
 export async function GET() {
   const supabase = await createClient();
+  
+  // Se Supabase não está configurado, retorna dados de demonstração
+  if (!supabase) {
+    return NextResponse.json(getDemoProfile());
+  }
+  
   const {
     data: { user },
   } = await supabase.auth.getUser();

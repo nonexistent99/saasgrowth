@@ -7,6 +7,17 @@ import { NextResponse, type NextRequest } from "next/server";
 // GET: return credit balance + history
 export async function GET() {
   const supabase = await createClient();
+  
+  // Se Supabase não está configurado, retorna dados de demonstração
+  if (!supabase) {
+    return NextResponse.json({
+      balance: 100,
+      history: [
+        { id: "1", amount: 100, type: "bonus", description: "Creditos de boas-vindas", created_at: new Date().toISOString() },
+      ],
+    });
+  }
+  
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 

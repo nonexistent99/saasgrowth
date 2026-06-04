@@ -2,8 +2,70 @@ import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 import { calculateAgencyPerformance, generateAlerts } from "@/services/performance-engine";
 
+// Dados de demonstração quando Supabase não está configurado
+function getDemoData() {
+  return {
+    agency: { name: "Demo Agency", monthly_goal: 50000, avg_ticket: 2000, conversion_rate: 0.25 },
+    subscription: { plan: "free", searches_used: 3, searches_limit: 10, ai_credits_used: 5, ai_credits_limit: 20 },
+    metrics: {
+      revenue: 12500,
+      leadsCount: 47,
+      meetingsCount: 8,
+      salesClosed: 5,
+      monthlyGoal: 50000,
+      avgTicket: 2000,
+      conversionRate: 25,
+    },
+    performance: {
+      projectedRevenue: 31250,
+      dailyMeetingsRequired: 2,
+      dailyContactsRequired: 8,
+      contractsNeeded: 15,
+      leadsNeeded: 60,
+      meetingsNeeded: 12,
+    },
+    insights: {
+      newLeadsCount: 12,
+      meetingsNeeded: 12,
+      topNiche: "Restaurantes",
+      aiCreditsUsed: 5,
+      aiCreditsLimit: 20,
+      musicUsed: 1,
+      musicLimit: 3,
+      searchesUsed: 3,
+      searchesLimit: 10,
+      projectedRevenue: 31250,
+      dailyMeetingsRequired: 2,
+      dailyContactsRequired: 8,
+      contractsNeeded: 15,
+      leadsNeeded: 60,
+    },
+    alerts: [],
+    history: [
+      { month: "2024-01", revenue: 8000, leads: 30, meetings: 5, sales: 3 },
+      { month: "2024-02", revenue: 10500, leads: 38, meetings: 7, sales: 4 },
+      { month: "2024-03", revenue: 12500, leads: 47, meetings: 8, sales: 5 },
+    ],
+    recentLeads: [
+      { id: "1", name: "Pizzaria Bella", niche: "Restaurantes", status: "new", created_at: new Date().toISOString() },
+      { id: "2", name: "Clinica Saude+", niche: "Saude", status: "contacted", created_at: new Date().toISOString() },
+      { id: "3", name: "Academia FitLife", niche: "Fitness", status: "meeting_scheduled", created_at: new Date().toISOString() },
+    ],
+    recentDeals: [
+      { id: "1", value: 2500, status: "closed_won", closed_at: new Date().toISOString(), created_at: new Date().toISOString(), leads: { name: "Loja Tech", niche: "Varejo" } },
+      { id: "2", value: 3000, status: "proposal_sent", closed_at: null, created_at: new Date().toISOString(), leads: { name: "Escritorio ABC", niche: "Servicos" } },
+    ],
+  };
+}
+
 export async function GET() {
   const supabase = await createClient();
+  
+  // Se Supabase não está configurado, retorna dados de demonstração
+  if (!supabase) {
+    return NextResponse.json(getDemoData());
+  }
+  
   const {
     data: { user },
   } = await supabase.auth.getUser();
